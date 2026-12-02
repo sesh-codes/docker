@@ -6,7 +6,7 @@
 
 <p align="center">
   Run coding agents in a container, and drive them from Sesh on your Mac, iPhone, iPad, Android phone or Linux computer.<br>
-  <a href="https://sesh.codes">sesh.codes</a> · <a href="https://sesh.codes/docs/docker/">Full guide</a> · <a href="https://github.com/sesh-codes/docker/pkgs/container/sesh">Images</a>
+  <a href="https://sesh.codes">sesh.codes</a> · <a href="https://sesh.codes/docs/docker/">Full guide</a> · <a href="https://sesh.codes/docs/kubernetes/">Kubernetes</a> · <a href="https://github.com/sesh-codes/docker/pkgs/container/sesh">Images</a>
 </p>
 
 ---

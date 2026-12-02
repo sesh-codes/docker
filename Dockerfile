@@ -36,9 +36,11 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && userdel --remove ubuntu \
  && useradd --create-home --uid 1000 --shell /bin/bash sesh \
- && mkdir -p /opt/sesh/bin && chown -R sesh:sesh /opt/sesh
+ && mkdir -p /opt/sesh/bin && chown -R sesh:sesh /opt/sesh \
+ && git config --system init.defaultBranch main
 COPY --from=dist --chown=sesh:sesh /${TARGETARCH}/seshd /${TARGETARCH}/sesh /opt/sesh/bin/
-USER sesh
+# By number, so Kubernetes can check runAsNonRoot against the image.
+USER 1000:1000
 WORKDIR /home/sesh
 # SESH_SERVICE: the container is seshd's service, so it updates itself (Update
 # Automatically) and restarts in place. NPM_CONFIG_PREFIX: `npm install -g` goes to
@@ -48,8 +50,6 @@ ENV PATH=/opt/sesh/bin:/opt/sesh/npm/bin:$PATH \
     SHELL=/bin/bash \
     SESH_PORT=4777 \
     SESH_SERVICE=1
-RUN git config --global init.defaultBranch main \
- && gh auth setup-git 2>/dev/null || true
 # No VOLUME: each `docker run` would leave an anonymous one. Mount one on /home/sesh.
 EXPOSE 4777/udp
 # tini reaps what agents leave behind and passes Docker's stop signal to seshd.
@@ -63,7 +63,7 @@ USER root
 RUN curl -fsSL https://deb.nodesource.com/setup_${NODE_MAJOR}.x | bash - \
  && apt-get install -y --no-install-recommends nodejs \
  && rm -rf /var/lib/apt/lists/*
-USER sesh
+USER 1000:1000
 
 # The ACP adapters Sesh launches through npx are fetched by the first session (seconds).
 FROM node AS claude
