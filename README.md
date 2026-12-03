@@ -82,6 +82,10 @@ Then `docker compose up -d` and `docker compose exec sesh sesh pair`.
 
 The [full guide](https://sesh.codes/docs/docker/) covers signing in, API keys, GitHub, backups, running more than one container, and what to do if something's wrong.
 
+## The iroh relay
+
+`ghcr.io/sesh-codes/iroh-relay` is the relay Sesh's devices and machines meet through, for an organization that runs its own (Sesh for Teams). It's [iroh-relay](https://github.com/n0-computer/iroh)'s server with Sesh's access check, configured from the environment. Sesh builds and publishes the image itself, so its source isn't in this repository: pull it. The [self-hosting guide](https://sesh.codes/docs/self-host-relays/) covers ports, certificates and the relay's key.
+
 ## This repository
 
 `Dockerfile` builds every image (one target per tag), and the Publish workflow builds and pushes them for each Sesh release. Sesh's source isn't published here. To build one yourself:
