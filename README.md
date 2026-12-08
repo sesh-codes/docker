@@ -94,4 +94,4 @@ The [full guide](https://sesh.codes/docs/docker/) covers signing in, API keys, G
 docker build --target claude -t sesh:claude .
 ```
 
-Questions, ideas and bug reports go on the [Sesh feedback board](https://userinput.app/s/did:plc:hi34a5c6rackxgvemkdbdrjy/3mwytwlmv2p2t).
+Questions, ideas and bug reports go on the [Sesh feedback board](https://sesh.codes/feedback/).
