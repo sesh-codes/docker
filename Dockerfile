@@ -72,6 +72,12 @@ RUN npm install -g @anthropic-ai/claude-code && npm cache clean --force
 FROM node AS codex
 RUN npm install -g @openai/codex && npm cache clean --force
 
+# The installer puts agy where it's told, and its settings in $HOME (not the volume's, as below).
+FROM base AS antigravity
+RUN HOME=/opt/sesh/antigravity bash -c "curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --dir /opt/sesh/bin" \
+ && agy --version
+
+# Retired for Antigravity (SES-1463), kept for those who pull this tag.
 FROM node AS gemini
 RUN npm install -g @google/gemini-cli && npm cache clean --force
 
@@ -90,12 +96,13 @@ RUN HOME=/opt/sesh/opencode bash -c "curl -fsSL https://opencode.ai/install | ba
 FROM node AS all
 COPY --from=claude --chown=sesh:sesh /opt/sesh/npm /opt/sesh/npm
 COPY --from=codex --chown=sesh:sesh /opt/sesh/npm /opt/sesh/npm
+COPY --from=antigravity --chown=sesh:sesh /opt/sesh/bin/agy /opt/sesh/bin/agy
 COPY --from=gemini --chown=sesh:sesh /opt/sesh/npm /opt/sesh/npm
 COPY --from=cursor --chown=sesh:sesh /opt/sesh/cursor /opt/sesh/cursor
 COPY --from=opencode --chown=sesh:sesh /opt/sesh/opencode /opt/sesh/opencode
 RUN ln -s "$(readlink /opt/sesh/cursor/.local/bin/cursor-agent)" /opt/sesh/bin/cursor-agent \
  && ln -s /opt/sesh/opencode/.opencode/bin/opencode /opt/sesh/bin/opencode \
- && claude --version && codex --version && gemini --version && cursor-agent --version && opencode --version
+ && claude --version && codex --version && agy --version && gemini --version && cursor-agent --version && opencode --version
 
 # The default target: `latest`.
 FROM base

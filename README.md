@@ -35,7 +35,7 @@ Every image has Sesh, git, the GitHub CLI, curl and ssh, for `linux/amd64` and `
 |---|---|
 | `ghcr.io/sesh-codes/sesh:claude` | [Claude Code](https://www.anthropic.com/claude-code) |
 | `ghcr.io/sesh-codes/sesh:codex` | [Codex](https://openai.com/codex/) |
-| `ghcr.io/sesh-codes/sesh:gemini` | [Gemini CLI](https://github.com/google-gemini/gemini-cli) |
+| `ghcr.io/sesh-codes/sesh:antigravity` | [Antigravity](https://antigravity.google) |
 | `ghcr.io/sesh-codes/sesh:cursor` | [Cursor](https://cursor.com/cli) |
 | `ghcr.io/sesh-codes/sesh:opencode` | [OpenCode](https://opencode.ai) (works without an account on its free models) |
 | `ghcr.io/sesh-codes/sesh:all` | All five |
